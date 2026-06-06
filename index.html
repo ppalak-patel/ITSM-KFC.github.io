@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palak Patel — KFC ITSM Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#C8102E;--dark:#0D0D0D;--amber:#E8960A;
+  --green:#1A6B3A;--blue:#0D4F8C;--light:#F5F3EE;
+  --white:#FFFFFF;--border:#E2DDD6;--text:#1C1C1C;
+  --muted:#6B6560;--warm:#FAF8F4;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(13,13,13,0.96);backdrop-filter:blur(16px)}
+.nav-inner{max-width:1080px;margin:0 auto;padding:0 32px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-k{width:32px;height:32px;background:var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:15px;font-family:'Fraunces',serif}
+.nav-title{color:rgba(255,255,255,0.75);font-size:13px;font-weight:500}
+.nav-links{display:flex;gap:2px}
+.nav-links a{color:rgba(255,255,255,0.4);font-size:12px;font-weight:500;padding:6px 12px;border-radius:4px;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:rgba(255,255,255,0.85)}
+.nav-pill{background:rgba(200,16,46,0.12);border:1px solid rgba(200,16,46,0.25);color:#FF7070;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;font-family:'DM Mono',monospace}
+.hero{min-height:100vh;background:var(--dark);display:flex;align-items:center;padding-top:58px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 55% 45% at 72% 50%,rgba(200,16,46,0.07) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1080px;margin:0 auto;padding:80px 32px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:80px;align-items:center;position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:28px}
+.hero-dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero-eyebrow span{font-size:11px;font-weight:600;color:rgba(255,255,255,0.3);letter-spacing:0.12em;font-family:'DM Mono',monospace;text-transform:uppercase}
+.hero h1{font-family:'Fraunces',serif;font-size:52px;line-height:1.06;color:#fff;font-weight:700;margin-bottom:20px;letter-spacing:-0.02em}
+.hero h1 em{color:var(--red);font-style:italic;font-weight:300}
+.hero-sub{font-size:15px;color:rgba(255,255,255,0.4);line-height:1.8;margin-bottom:36px;max-width:480px;font-weight:300}
+.hero-sub strong{color:rgba(255,255,255,0.7);font-weight:500}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;padding:13px 24px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none;transition:all .2s}
+.hero-cta:hover{background:#a50d24;transform:translateY(-1px)}
+.hero-right{display:flex;flex-direction:column;gap:14px}
+.kpi-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;transition:border-color .2s}
+.kpi-card:hover{border-color:rgba(200,16,46,0.25)}
+.kpi-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.kpi-num{font-size:26px;font-weight:700;color:#fff;font-family:'Fraunces',serif;line-height:1}
+.kpi-label{font-size:12px;color:rgba(255,255,255,0.3);margin-top:3px;line-height:1.5}
+.kpi-accent{color:var(--red);font-weight:600}
+section{padding:88px 0}
+.container{max-width:1080px;margin:0 auto;padding:0 32px}
+.section-label{font-size:10px;font-weight:700;color:var(--red);font-family:'DM Mono',monospace;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-family:'Fraunces',serif;font-size:38px;color:var(--dark);font-weight:700;line-height:1.1;letter-spacing:-0.02em;margin-bottom:14px}
+.section-sub{font-size:15px;color:var(--muted);line-height:1.75;max-width:580px;font-weight:300}
+.divider{width:40px;height:2px;background:var(--red);margin:20px 0 40px}
+
+/* CHALLENGE */
+.challenge-section{background:var(--warm)}
+.challenge-context{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:24px 28px;margin-bottom:32px;border-left:3px solid var(--red)}
+.challenge-context p{font-size:14px;color:var(--muted);line-height:1.75;font-style:italic}
+.challenge-context strong{color:var(--dark);font-weight:600;font-style:normal}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:32px}
+.problem-card{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:28px;position:relative;overflow:hidden}
+.problem-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red)}
+.problem-num{font-family:'Fraunces',serif;font-size:44px;color:rgba(200,16,46,0.07);font-weight:900;line-height:1;margin-bottom:10px}
+.problem-title{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.problem-body{font-size:13px;color:var(--muted);line-height:1.75}
+.problem-body strong{color:var(--dark);font-weight:600}
+.gap-table{background:var(--white);border-radius:12px;border:1px solid var(--border);overflow:hidden}
+.gap-table-header{display:grid;grid-template-columns:1fr 1fr;background:var(--dark)}
+.gap-col-head{padding:13px 24px;font-size:11px;font-weight:700;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace;letter-spacing:0.08em}
+.gap-col-head.right{color:rgba(200,16,46,0.6)}
+.gap-row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border)}
+.gap-row:nth-child(even){background:var(--warm)}
+.gap-cell{padding:13px 24px;font-size:13px;line-height:1.5}
+.gap-cell.left{color:var(--muted);border-right:1px solid var(--border)}
+.gap-cell.right{color:var(--dark);font-weight:500}
+.gap-cell.right::before{content:'→ ';color:var(--red);font-weight:700}
+
+/* VALUE */
+.value-section{background:var(--white)}
+.value-intro{background:var(--dark);border-radius:12px;padding:28px 32px;margin-bottom:40px}
+.value-intro p{font-size:15px;color:rgba(255,255,255,0.55);line-height:1.8;font-weight:300}
+.value-intro strong{color:#fff;font-weight:600}
+.value-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.value-card{border-radius:12px;border:1px solid var(--border);padding:28px}
+.value-number{font-family:'Fraunces',serif;font-size:13px;font-weight:700;color:var(--red);font-style:italic;margin-bottom:10px;display:block}
+.value-title{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:6px}
+.value-outcome{font-size:11px;font-weight:600;color:var(--green);background:rgba(26,107,58,0.08);border:1px solid rgba(26,107,58,0.15);border-radius:4px;padding:4px 10px;display:inline-block;margin-bottom:12px;font-family:'DM Mono',monospace}
+.value-body{font-size:13px;color:var(--muted);line-height:1.75}
+.value-body strong{color:var(--dark);font-weight:600}
+.value-scale{font-size:12px;color:var(--red);font-weight:600;margin-top:10px;font-style:italic}
+.value-close{background:var(--light);border-radius:10px;padding:20px 24px;margin-top:32px;border-left:3px solid var(--red)}
+.value-close p{font-size:14px;color:var(--dark);line-height:1.75;font-style:italic}
+
+/* SYSTEM */
+.system-section{background:var(--light)}
+.contrast-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-bottom:16px}
+.contrast-box{border-radius:12px;padding:28px}
+.contrast-reactive{background:#FEF2F2;border:1px solid #FECACA}
+.contrast-proactive{background:#F0FDF4;border:1px solid #BBF7D0}
+.contrast-label{font-size:10px;font-weight:700;font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:14px}
+.contrast-reactive .contrast-label{color:#DC2626}
+.contrast-proactive .contrast-label{color:#16A34A}
+.contrast-steps{list-style:none}
+.contrast-steps li{font-size:13px;line-height:1.6;padding:4px 0;color:var(--text)}
+.contrast-steps li::before{content:'→ ';font-weight:700}
+.contrast-reactive .contrast-steps li::before{color:#DC2626}
+.contrast-proactive .contrast-steps li::before{color:#16A34A}
+.contrast-result{margin-top:14px;padding-top:14px;border-top:1px solid;font-size:13px;font-weight:600}
+.contrast-reactive .contrast-result{border-color:#FECACA;color:#DC2626}
+.contrast-proactive .contrast-result{border-color:#BBF7D0;color:#16A34A}
+.contrast-arrow{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--muted);flex-shrink:0}
+.scale-note{background:var(--white);border-radius:10px;border:1px solid var(--border);padding:18px 24px;margin-bottom:40px;border-left:3px solid var(--amber)}
+.scale-note p{font-size:13px;color:var(--muted);line-height:1.7}
+.scale-note strong{color:var(--dark);font-weight:600}
+.flow-wrap{background:var(--white);border-radius:14px;border:1px solid var(--border);padding:36px;margin-bottom:40px}
+.flow-label{font-size:10px;font-weight:700;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:28px}
+.flow-row{display:flex;align-items:center;gap:0}
+.flow-node{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6px;cursor:pointer}
+.flow-circle{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 8px;border:2px solid;transition:transform .2s}
+.flow-node:hover .flow-circle{transform:scale(1.1)}
+.flow-node-name{font-size:10px;font-weight:700;font-family:'DM Mono',monospace;color:var(--dark)}
+.flow-node-desc{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.3}
+.flow-connector{color:#D0CCC6;font-size:16px;flex-shrink:0;margin:0 2px;padding-bottom:22px}
+.flow-detail-panel{background:var(--light);border-radius:10px;padding:20px 24px;margin-top:24px;border-left:3px solid var(--red);display:none}
+.flow-detail-panel.visible{display:block}
+.flow-detail-title{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:6px}
+.flow-detail-body{font-size:13px;color:var(--muted);line-height:1.75}
+.flow-zendesk-note{font-size:12px;color:var(--green);font-weight:600;margin-top:10px;font-family:'DM Mono',monospace}
+.jd-table{background:var(--white);border-radius:12px;border:1px solid var(--border);overflow:hidden;margin-top:0}
+.jd-head{display:grid;grid-template-columns:2fr 1fr 2fr;background:var(--dark);padding:12px 24px;gap:16px}
+.jd-head span{font-size:10px;font-weight:700;color:rgba(255,255,255,0.35);font-family:'DM Mono',monospace;letter-spacing:0.08em}
+.jd-row{display:grid;grid-template-columns:2fr 1fr 2fr;padding:14px 24px;gap:16px;border-top:1px solid var(--border);align-items:start}
+.jd-row:nth-child(even){background:var(--warm)}
+.jd-what{font-size:13px;color:var(--dark);font-weight:500;line-height:1.5}
+.jd-arrow{font-size:13px;color:var(--red);font-weight:700;text-align:center;padding-top:1px}
+.jd-requirement{font-size:12px;color:var(--muted);line-height:1.5;font-style:italic}
+.governance-box{background:var(--dark);border-radius:12px;padding:32px 36px;margin-top:40px}
+.governance-title{font-family:'Fraunces',serif;font-size:22px;color:#fff;font-weight:700;margin-bottom:16px}
+.governance-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:20px}
+.gov-item{border-left:2px solid rgba(200,16,46,0.35);padding-left:16px}
+.gov-item-title{font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);margin-bottom:6px;font-family:'DM Mono',monospace;letter-spacing:0.06em}
+.gov-item-body{font-size:13px;color:rgba(255,255,255,0.35);line-height:1.65}
+.gov-quote{background:rgba(200,16,46,0.07);border:1px solid rgba(200,16,46,0.14);border-radius:8px;padding:16px 20px;margin-top:20px}
+.gov-quote p{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.75;font-style:italic;font-weight:300}
+.gov-quote strong{color:#fff;font-weight:600;font-style:normal}
+
+/* SERVICENOW */
+.sn-section{background:var(--white)}
+.sn-intro{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:40px;font-weight:300}
+.sn-intro strong{color:var(--dark);font-weight:600}
+.sn-capability-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.sn-cap{background:var(--warm);border-radius:10px;border:1px solid var(--border);padding:20px}
+.sn-cap-icon{font-size:20px;margin-bottom:10px}
+.sn-cap-title{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:6px}
+.sn-cap-body{font-size:12px;color:var(--muted);line-height:1.65}
+.sn-cap-outcome{font-size:11px;color:var(--green);font-weight:600;margin-top:8px;font-family:'DM Mono',monospace}
+.nowassist-wrap{background:var(--dark);border-radius:14px;padding:36px;margin-bottom:40px}
+.nowassist-label{font-size:10px;font-weight:700;color:rgba(200,16,46,0.55);font-family:'DM Mono',monospace;letter-spacing:0.12em;margin-bottom:8px}
+.nowassist-title{font-family:'Fraunces',serif;font-size:24px;color:#fff;font-weight:700;margin-bottom:8px}
+.nowassist-honest{font-size:13px;color:rgba(255,255,255,0.3);margin-bottom:28px;line-height:1.65;font-style:italic;border-left:2px solid rgba(200,16,46,0.3);padding-left:14px}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ba-box{border-radius:10px;padding:24px}
+.ba-before{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06)}
+.ba-after{background:rgba(200,16,46,0.05);border:1px solid rgba(200,16,46,0.13)}
+.ba-label{font-size:10px;font-weight:700;font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:14px}
+.ba-before .ba-label{color:rgba(255,255,255,0.2)}
+.ba-after .ba-label{color:rgba(200,16,46,0.55)}
+.ba-items{list-style:none}
+.ba-items li{font-size:13px;color:rgba(255,255,255,0.35);padding:6px 0;line-height:1.5;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:8px;align-items:flex-start}
+.ba-items li:last-child{border-bottom:none}
+.ba-after .ba-items li{color:rgba(255,255,255,0.6)}
+.ba-icon{flex-shrink:0;margin-top:1px}
+.ba-result{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.05);font-size:11px;font-weight:600;font-family:'DM Mono',monospace}
+.ba-before .ba-result{color:rgba(255,255,255,0.18)}
+.ba-after .ba-result{color:rgba(200,16,46,0.6)}
+.my-role-box{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:10px;padding:20px 24px;margin-top:20px}
+.my-role-title{font-size:10px;font-weight:700;color:rgba(255,255,255,0.25);font-family:'DM Mono',monospace;margin-bottom:12px;letter-spacing:0.08em}
+.my-role-items{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.my-role-item{font-size:12px;color:rgba(255,255,255,0.4);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.my-role-item::before{content:'';width:4px;height:4px;background:var(--red);border-radius:50%;flex-shrink:0;margin-top:6px}
+.migration-simple{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:0}
+.migration-phase{border-radius:10px;border:1px solid var(--border);padding:22px;background:var(--warm)}
+.migration-phase-label{font-size:10px;font-weight:700;color:var(--red);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:6px}
+.migration-phase-title{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.migration-phase-body{font-size:12px;color:var(--muted);line-height:1.65}
+.migration-phase-timing{font-size:11px;font-weight:600;color:var(--muted);font-family:'DM Mono',monospace;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+
+/* ROADMAP */
+.roadmap-section{background:var(--dark)}
+.roadmap-section .section-label{color:rgba(200,16,46,0.55)}
+.roadmap-section .section-title{color:#fff}
+.roadmap-section .section-sub{color:rgba(255,255,255,0.3)}
+.roadmap-section .divider{background:rgba(200,16,46,0.35)}
+.roadmap-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.roadmap-col{border-radius:12px;border:1px solid rgba(255,255,255,0.05);padding:28px;background:rgba(255,255,255,0.02)}
+.roadmap-period{font-size:10px;font-weight:700;color:var(--red);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:8px}
+.roadmap-outcome{font-family:'Fraunces',serif;font-size:17px;color:#fff;font-weight:700;margin-bottom:16px;line-height:1.25;font-style:italic}
+.roadmap-divider{width:24px;height:1px;background:rgba(200,16,46,0.3);margin-bottom:16px}
+.roadmap-items{list-style:none}
+.roadmap-items li{font-size:13px;color:rgba(255,255,255,0.38);padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.04);line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.roadmap-items li:last-child{border-bottom:none}
+.roadmap-items li::before{content:'';width:4px;height:4px;background:var(--red);border-radius:50%;flex-shrink:0;margin-top:6px}
+.roadmap-see{margin-top:14px;font-size:11px;color:rgba(255,255,255,0.18);font-family:'DM Mono',monospace;line-height:1.5}
+.roadmap-close{background:rgba(200,16,46,0.05);border:1px solid rgba(200,16,46,0.1);border-radius:12px;padding:40px;margin-top:32px;text-align:center}
+.roadmap-close-quote{font-family:'Fraunces',serif;font-size:26px;color:#fff;font-weight:300;font-style:italic;line-height:1.5;margin-bottom:10px}
+.roadmap-close-quote em{color:var(--red);font-style:italic}
+.roadmap-close-attr{font-size:12px;color:rgba(255,255,255,0.2);font-family:'DM Mono',monospace;letter-spacing:0.06em}
+footer{background:#000;padding:32px}
+.footer-inner{max-width:1080px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center}
+.footer-left p{font-size:12px;color:rgba(255,255,255,0.18);font-family:'DM Mono',monospace;line-height:1.75}
+.footer-left strong{color:rgba(255,255,255,0.35);font-weight:500}
+.footer-right{display:flex;flex-direction:column;gap:4px;text-align:right}
+.footer-right a,.footer-right span{font-size:12px;color:rgba(255,255,255,0.2);text-decoration:none;font-family:'DM Mono',monospace;transition:color .2s}
+.footer-right a:hover{color:rgba(200,16,46,0.6)}
+@media(max-width:768px){
+  .hero-inner,.problem-grid,.value-grid,.contrast-grid,.ba-grid,.sn-capability-grid,.migration-simple,.roadmap-grid,.governance-grid,.my-role-items{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+  .section-title{font-size:28px}
+  .jd-head,.jd-row{grid-template-columns:1fr}
+  .jd-arrow{text-align:left}
+  .footer-inner{flex-direction:column;gap:20px;text-align:center}
+  .footer-right{text-align:center}
+  .gap-table-header,.gap-row{grid-template-columns:1fr}
+  .gap-cell.left{border-right:none;border-bottom:1px solid var(--border)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-k">K</div>
+      <span class="nav-title">Palak Patel · ITSM Portfolio</span>
+    </a>
+    <div class="nav-links">
+      <a href="#challenge">The Challenge</a>
+      <a href="#value">Immediate Value</a>
+      <a href="#system">Proactive System</a>
+      <a href="#servicenow">ServiceNow Vision</a>
+      <a href="#roadmap">90-Day Plan</a>
+    </div>
+    <div class="nav-pill">ITIL 4 · 38/40</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <div class="hero-dot"></div>
+        <span>KFC Canada · ITSM Analyst Application · 2026</span>
+      </div>
+      <h1>Building the ITSM<br>Foundation KFC<br><em>Needs to Scale</em></h1>
+      <p class="hero-sub">Designing the processes, governance, and proactive systems that <strong>grow with your business</strong> — from day one inside your current environment, built for every franchise location that follows.</p>
+      <a href="#challenge" class="hero-cta">See the Plan →</a>
+    </div>
+    <div class="hero-right">
+      <div class="kpi-card">
+        <div class="kpi-icon">🎯</div>
+        <div>
+          <div class="kpi-num">38<span style="font-size:17px;color:rgba(255,255,255,0.25)">/40</span></div>
+          <div class="kpi-label">ITIL 4 Foundation · PeopleCert · April 2026<br><span class="kpi-accent">Top 5% Globally</span></div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🍗</div>
+        <div>
+          <div class="kpi-num">3<span style="font-size:17px;color:rgba(255,255,255,0.25)">+ yrs</span></div>
+          <div class="kpi-label">ITSM Experience · Problem · Change · CI · Reporting<br><span class="kpi-accent">All four pillars of this role</span></div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">⚡</div>
+        <div>
+          <div class="kpi-num" style="font-size:18px;padding-top:5px">QSR Floor</div>
+          <div class="kpi-label">Managing digital ops at McDonald's — peak hours today<br><span class="kpi-accent">Not from a textbook. From the floor.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGE -->
+<section class="challenge-section" id="challenge">
+  <div class="container">
+    <div class="section-label">The Challenge</div>
+    <div class="section-title">Where the Gap Exists Today</div>
+    <p class="section-sub">Every requirement in this role's job description points to what needs to be built. These are the natural gaps that emerge when a scaling business hasn't yet had a dedicated ITSM function.</p>
+    <div class="divider"></div>
+
+    <div class="challenge-context">
+      <p><strong>How these challenges were identified:</strong> The job description itself is the diagnostic. When a role asks you to build a Known Error Database, establish proactive trend analysis, and apply a structured Change Management methodology — it tells you those things don't exist in their current form. Combined with knowing the current platform is Zendesk, the gaps become clear through ITIL 4 knowledge — not insider information.</p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-num">01</div>
+        <div class="problem-title">Reactive IT Is the Natural Default Without Structure</div>
+        <div class="problem-body">Without a dedicated ITSM function, every incident gets treated individually. <strong>The same issues recur week after week</strong> because nobody owns the process of connecting them into patterns and eliminating the root cause. As the business expands, this cost compounds with every new location added.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">02</div>
+        <div class="problem-title">Patterns Stay Invisible Without the Right Structure</div>
+        <div class="problem-body">Zendesk captures individual tickets well. Without structured tagging and systematic analysis, <strong>recurring patterns across franchise locations and peak windows go undetected</strong> — each incident treated as new rather than evidence of an underlying problem that needs permanent resolution.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">03</div>
+        <div class="problem-title">Governance Gap Creates Risk at Peak Hours</div>
+        <div class="problem-body">Without a structured Change Management process, <strong>well-intentioned deployments risk hitting peak service windows.</strong> In a QSR environment with franchise locations, a failed change at 11:45am Friday is not an internal IT inconvenience — it is a revenue event and a franchise relationship crisis that reaches head office immediately.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">04</div>
+        <div class="problem-title">Leadership Lacks the IT Narrative They Need</div>
+        <div class="problem-body">Without structured trend analysis and proactive reporting, <strong>leadership sees individual tickets not a story.</strong> The narrative IT should be able to tell — "we detected this before it became a crisis" — requires the data discipline and reporting cadence that a dedicated ITSM function builds.</div>
+      </div>
+    </div>
+
+    <div class="gap-table">
+      <div class="gap-table-header">
+        <div class="gap-col-head">Zendesk — What It Provides Today</div>
+        <div class="gap-col-head right">What This Role Builds</div>
+      </div>
+      <div class="gap-row"><div class="gap-cell left">Ticket logging and agent response</div><div class="gap-cell right">Full Problem Management lifecycle with RCA</div></div>
+      <div class="gap-row"><div class="gap-cell left">Manual pattern identification if noticed</div><div class="gap-cell right">Structured weekly pattern detection process</div></div>
+      <div class="gap-row"><div class="gap-cell left">No native Known Error Database</div><div class="gap-cell right">Documented workarounds enabling L1 self-resolution</div></div>
+      <div class="gap-row"><div class="gap-cell left">No structured Change Management workflow</div><div class="gap-cell right">CAB governance protecting peak service windows</div></div>
+      <div class="gap-row"><div class="gap-cell left">Basic ticket volume reporting</div><div class="gap-cell right">Proactive trend analysis for executive leadership</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMMEDIATE VALUE -->
+<section class="value-section" id="value">
+  <div class="container">
+    <div class="section-label">Immediate Value</div>
+    <div class="section-title">What I Build From Day One</div>
+    <p class="section-sub">Before ServiceNow is considered. Before migration is planned. Using the tools already in place — and the process discipline that makes them proactive.</p>
+    <div class="divider"></div>
+
+    <div class="value-intro">
+      <p><strong>The platform matters less than the process discipline behind it.</strong> Everything built here starts inside your current Zendesk environment — using exports, macros, and structured methodology. Each piece is designed from day one to scale with every new franchise location, so the system never needs to be rebuilt as the business grows. No new budget. No platform change. No waiting.</p>
+    </div>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="value-number">One</span>
+        <div class="value-title">Ticket Taxonomy — Built for Scale</div>
+        <div class="value-outcome">↑ Pattern visibility within the first week</div>
+        <div class="value-body">Right now tickets across franchise locations are logged inconsistently. "POS broken," "machine not working," "can't take orders" are the same issue described fifteen ways — invisible to analysis. I build a standardised tagging system from scratch: <strong>system-pos · loc-downtown · window-lunch-peak · recurring.</strong> Designed so every new franchise location that joins automatically follows the same structure. Patterns become findable in days not months.</div>
+        <div class="value-scale">Scales automatically with every new location added.</div>
+      </div>
+      <div class="value-card">
+        <span class="value-number">Two</span>
+        <div class="value-title">Known Error Foundation — L1 Stops Escalating</div>
+        <div class="value-outcome">↓ L2 escalations for recurring issues</div>
+        <div class="value-body">I build the Known Error Database from zero — starting with the highest-impact recurring issues. Zendesk macros for each one. When a POS freeze call comes in, L1 applies the macro: <strong>admin panel → services → restart POS → 90 seconds → verified.</strong> Three minutes. No escalation. No L2 involvement. By month three L1 resolves the top ten issues independently. By month six that library expands to twenty.</div>
+        <div class="value-scale">Grows systematically as the incident library expands.</div>
+      </div>
+      <div class="value-card">
+        <span class="value-number">Three</span>
+        <div class="value-title">Pattern Intelligence Process — Problems Caught Tuesday</div>
+        <div class="value-outcome">↑ Problems detected before next peak window</div>
+        <div class="value-body">Every Monday at 8am — thirty minutes. Zendesk data exported. Excel pivot table run across location, system, day of week, and peak window. Any pattern with three or more occurrences becomes a Problem record. <strong>The Friday POS pattern is identified Tuesday. Investigated Wednesday. Fixed Thursday night.</strong> Friday peak is protected. This is a repeatable intelligence process that gets sharper with every week of data it runs on.</div>
+        <div class="value-scale">Gets more accurate with every week of data collected.</div>
+      </div>
+      <div class="value-card">
+        <span class="value-number">Four</span>
+        <div class="value-title">Change Governance — Built Correctly From the Start</div>
+        <div class="value-outcome">→ Zero ungoverned changes from week one</div>
+        <div class="value-body">A Change Request process built correctly from the start means it never needs to be rebuilt when the business scales. Implementation plan. Backout plan. Test plan. CAB review every Thursday. <strong>Off-peak deployment windows — non-negotiable from day one.</strong> When something goes wrong at 12:15am during a Thursday deployment, everyone knows exactly what to do. Governance built at the start is governance that holds under growth.</div>
+        <div class="value-scale">Built right once — holds as every new location joins.</div>
+      </div>
+    </div>
+
+    <div class="value-close">
+      <p>"These four foundations do not require ServiceNow, Now Assist, or any new technology investment. They require ITSM methodology applied with discipline inside your existing environment. That is what I build from day one — and what makes everything that follows possible."</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROACTIVE SYSTEM -->
+<section class="system-section" id="system">
+  <div class="container">
+    <div class="section-label">The Proactive System</div>
+    <div class="section-title">How Reactive Becomes Proactive</div>
+    <p class="section-sub">The methodology behind the shift — built to work inside Zendesk today, designed to scale with ServiceNow tomorrow.</p>
+    <div class="divider"></div>
+
+    <div class="contrast-grid">
+      <div class="contrast-box contrast-reactive">
+        <div class="contrast-label">REACTIVE — Without ITSM Structure</div>
+        <ul class="contrast-steps">
+          <li>POS crashes Friday 11:45am</li>
+          <li>Manager calls IT helpdesk</li>
+          <li>L1 escalates to L2 — 20 min wait</li>
+          <li>Issue fixed at 12:30pm</li>
+          <li>45 minutes lost revenue</li>
+          <li>No root cause documented</li>
+        </ul>
+        <div class="contrast-result">Same crash next Friday. Cycle repeats indefinitely.</div>
+      </div>
+      <div class="contrast-arrow">→</div>
+      <div class="contrast-box contrast-proactive">
+        <div class="contrast-label">PROACTIVE — With ITSM Foundation Built</div>
+        <ul class="contrast-steps">
+          <li>Pattern detected Tuesday morning</li>
+          <li>Problem record created — RCA begins</li>
+          <li>Workaround documented for L1 immediately</li>
+          <li>Change Request approved by CAB</li>
+          <li>Fix deployed Thursday 11pm — off-peak</li>
+          <li>Friday peak — zero crashes</li>
+        </ul>
+        <div class="contrast-result">Revenue protected. Franchise relationship protected.</div>
+      </div>
+    </div>
+
+    <div class="scale-note">
+      <p><strong>The advantage of building this structure now — while the business is growing —</strong> is that every new franchise location joins a system that already works. The alternative is building governance after complexity has already outgrown it. That is always harder, always more disruptive, and always more expensive than getting it right from the start.</p>
+    </div>
+
+    <div class="flow-wrap">
+      <div class="flow-label">THE PROACTIVE LOOP — Works in Zendesk today · Click any step</div>
+      <div class="flow-row">
+        <div class="flow-node" onclick="toggleFlow(0)">
+          <div class="flow-circle" style="background:#FEF3C7;border-color:#D97706">📥</div>
+          <div class="flow-node-name">INCIDENTS</div>
+          <div class="flow-node-desc">Structured data</div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node" onclick="toggleFlow(1)">
+          <div class="flow-circle" style="background:#EDE9FE;border-color:#7C3AED">🔍</div>
+          <div class="flow-node-name">DETECTION</div>
+          <div class="flow-node-desc">Pattern found</div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node" onclick="toggleFlow(2)">
+          <div class="flow-circle" style="background:#FEE2E2;border-color:#DC2626">⚠️</div>
+          <div class="flow-node-name">PROBLEM</div>
+          <div class="flow-node-desc">Record created</div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node" onclick="toggleFlow(3)">
+          <div class="flow-circle" style="background:#DBEAFE;border-color:#2563EB">🧩</div>
+          <div class="flow-node-name">RCA</div>
+          <div class="flow-node-desc">Root cause found</div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node" onclick="toggleFlow(4)">
+          <div class="flow-circle" style="background:#D1FAE5;border-color:#059669">📚</div>
+          <div class="flow-node-name">KNOWN ERROR</div>
+          <div class="flow-node-desc">L1 enabled</div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node" onclick="toggleFlow(5)">
+          <div class="flow-circle" style="background:#FCE7F3;border-color:#DB2777">🔄</div>
+          <div class="flow-node-name">CHANGE</div>
+          <div class="flow-node-desc">Governed fix</div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node" onclick="toggleFlow(6)">
+          <div class="flow-circle" style="background:#FEF9C3;border-color:#CA8A04">📊</div>
+          <div class="flow-node-name">RESULT</div>
+          <div class="flow-node-desc">Leadership informed</div>
+        </div>
+      </div>
+      <div class="flow-detail-panel" id="flow-panel">
+        <div class="flow-detail-title" id="flow-title"></div>
+        <div class="flow-detail-body" id="flow-body"></div>
+        <div class="flow-zendesk-note" id="flow-zendesk"></div>
+      </div>
+    </div>
+
+    <div class="jd-table">
+      <div class="jd-head">
+        <span>What I Build</span>
+        <span style="text-align:center"></span>
+        <span>Job Description Requirement</span>
+      </div>
+      <div class="jd-row">
+        <div class="jd-what">Weekly pattern review — Zendesk export plus Excel pivot analysis — Problem record created for any recurring pattern with three or more occurrences</div>
+        <div class="jd-arrow">→</div>
+        <div class="jd-requirement">"Proactively analyze trends, assess solution effectiveness, and identify areas for improvement to help prevent recurrence"</div>
+      </div>
+      <div class="jd-row">
+        <div class="jd-what">Known Error Database built from zero — documented workarounds distributed to L1 support via Zendesk macros</div>
+        <div class="jd-arrow">→</div>
+        <div class="jd-requirement">"Maintain the Known Error database by documenting workarounds to minimize the impact of incidents for efficient resolution"</div>
+      </div>
+      <div class="jd-row">
+        <div class="jd-what">CAB-governed Change Requests with three mandatory plans — implementation, backout, test — deployed off-peak every time</div>
+        <div class="jd-arrow">→</div>
+        <div class="jd-requirement">"Apply a structured methodology and lead Change Management activities — identify, analyze and prepare risk mitigation"</div>
+      </div>
+      <div class="jd-row">
+        <div class="jd-what">Weekly IT Intelligence Report delivered to leadership — incidents, patterns, proactive actions taken, upcoming changes</div>
+        <div class="jd-arrow">→</div>
+        <div class="jd-requirement">"Develop and deliver progress reports — assist with preparation of summaries for Executive and key leadership"</div>
+      </div>
+    </div>
+
+    <div class="governance-box">
+      <div class="section-label" style="color:rgba(200,16,46,0.55)">QSR Governance</div>
+      <div class="governance-title">Why Governance Is Non-Negotiable Here</div>
+      <div class="governance-grid">
+        <div class="gov-item">
+          <div class="gov-item-title">The QSR Stakes</div>
+          <div class="gov-item-body">A failed IT change at 11:45am Friday is not an internal inconvenience. It is immediate revenue loss, customer walkouts, and a franchise operator calling head office within minutes. IT governance in QSR is brand protection.</div>
+        </div>
+        <div class="gov-item">
+          <div class="gov-item-title">How Governance Protects It</div>
+          <div class="gov-item-body">Every change: implementation plan, backout plan, test plan. CAB approval required. Deployment window — Thursday 11pm. Always. Non-negotiable. When something goes wrong, everyone knows exactly what to do. No improvisation under pressure.</div>
+        </div>
+        <div class="gov-item">
+          <div class="gov-item-title">My Operational Insight</div>
+          <div class="gov-item-body">At McDonald's I manage digital operations during peak service windows right now. I know what a POS failure during Friday lunch costs a business — not from a case study, from the floor. That shapes every governance decision I make.</div>
+        </div>
+      </div>
+      <div class="gov-quote">
+        <p>"Governance in QSR is not bureaucracy. <strong>It is brand protection.</strong> Every approval gate, every backout plan, every off-peak deployment window exists to ensure that IT decisions never become franchise problems — and that the business can scale without IT becoming the bottleneck."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICENOW VISION -->
+<section class="sn-section" id="servicenow">
+  <div class="container">
+    <div class="section-label">The Platform Vision</div>
+    <div class="section-title">ServiceNow — Where This Goes Next</div>
+    <p class="section-sub">What the migration enables, what Now Assist changes, and how the ITSM foundation built in Zendesk scales automatically on ServiceNow.</p>
+    <div class="divider"></div>
+
+    <p class="sn-intro">The process discipline established in Zendesk is the foundation. <strong>ServiceNow is what takes that foundation and makes it automatic, scalable, and AI-augmented.</strong> The manual Monday morning pattern review becomes a daily 6am automated scan. The Excel pivot table becomes a live executive dashboard. The governance process becomes a built-in workflow that every new franchise location inherits automatically.</p>
+
+    <div class="sn-capability-grid">
+      <div class="sn-cap">
+        <div class="sn-cap-icon">⚙️</div>
+        <div class="sn-cap-title">Flow Designer Automation</div>
+        <div class="sn-cap-body">Daily automated scan of incident patterns. Problem records created automatically when threshold exceeded. The Monday review becomes a 6am daily intelligence scan.</div>
+        <div class="sn-cap-outcome">→ Patterns caught before peak hours automatically</div>
+      </div>
+      <div class="sn-cap">
+        <div class="sn-cap-icon">📋</div>
+        <div class="sn-cap-title">Native Problem Management</div>
+        <div class="sn-cap-body">Full lifecycle with RCA fields, Known Error Database built in, linked incidents, and workaround documentation — all connected and searchable across every franchise location.</div>
+        <div class="sn-cap-outcome">→ L1 self-resolution systematically enabled at scale</div>
+      </div>
+      <div class="sn-cap">
+        <div class="sn-cap-icon">🔄</div>
+        <div class="sn-cap-title">CAB Workflow Built In</div>
+        <div class="sn-cap-body">Change approval chains, risk assessment fields, three-plan standard, and CAB coordination embedded in the platform — governance that every new location inherits automatically.</div>
+        <div class="sn-cap-outcome">→ Governance scales with the business not against it</div>
+      </div>
+      <div class="sn-cap">
+        <div class="sn-cap-icon">📊</div>
+        <div class="sn-cap-title">Executive Dashboards</div>
+        <div class="sn-cap-body">Real-time visibility into incident trends, open problems, upcoming changes, and proactive metrics — automatically updated, no manual report building required.</div>
+        <div class="sn-cap-outcome">→ Leadership sees the story without manual effort</div>
+      </div>
+      <div class="sn-cap">
+        <div class="sn-cap-icon">🗺️</div>
+        <div class="sn-cap-title">CMDB and Service Mapping</div>
+        <div class="sn-cap-body">Know which systems depend on each other across every franchise location. Impact analysis before every change. "If POS goes down — what else breaks?" answered before deployment.</div>
+        <div class="sn-cap-outcome">→ Change risk assessed with complete context</div>
+      </div>
+      <div class="sn-cap">
+        <div class="sn-cap-icon">🤖</div>
+        <div class="sn-cap-title">Now Assist AI Layer</div>
+        <div class="sn-cap-body">AI augmentation across the entire ITSM platform — pattern detection, RCA suggestions, KB article generation, executive summary drafting. Analyst time shifts to governance.</div>
+        <div class="sn-cap-outcome">→ High-value decisions replace repetitive admin work</div>
+      </div>
+    </div>
+
+    <div class="nowassist-wrap">
+      <div class="nowassist-label">Now Assist — Honest and Clear</div>
+      <div class="nowassist-title">What Changes When the Organisation Adopts Now Assist</div>
+      <div class="nowassist-honest">I have not configured Now Assist directly — it requires an enterprise license and I am being transparent about that. I have used ServiceNow as a ticketing and ITSM tool at Lambton College. What I understand clearly is what Now Assist means for the analyst role and for your operations team.</div>
+      <div class="ba-grid">
+        <div class="ba-box ba-before">
+          <div class="ba-label">WITHOUT NOW ASSIST</div>
+          <ul class="ba-items">
+            <li><span class="ba-icon">⏱</span>Analyst manually reviews tickets weekly to find recurring patterns</li>
+            <li><span class="ba-icon">⏱</span>Root cause analysis written from scratch for every new Problem</li>
+            <li><span class="ba-icon">⏱</span>KB articles drafted manually after each resolution</li>
+            <li><span class="ba-icon">⏱</span>Executive summaries built manually from raw ticket data</li>
+            <li><span class="ba-icon">⏱</span>Similar incident history researched by hand before each RCA</li>
+          </ul>
+          <div class="ba-result">Most analyst time → repetitive administrative tasks</div>
+        </div>
+        <div class="ba-box ba-after">
+          <div class="ba-label">WITH NOW ASSIST</div>
+          <ul class="ba-items">
+            <li><span class="ba-icon">✦</span>AI surfaces recurring patterns automatically — analyst reviews and acts</li>
+            <li><span class="ba-icon">✦</span>RCA suggestions generated from historical data — analyst validates</li>
+            <li><span class="ba-icon">✦</span>KB article drafted by AI after resolution — analyst reviews and publishes</li>
+            <li><span class="ba-icon">✦</span>Executive summary generated automatically — analyst edits and sends</li>
+            <li><span class="ba-icon">✦</span>Similar incidents surfaced automatically when new Problem opens</li>
+          </ul>
+          <div class="ba-result">Most analyst time → high-value governance decisions</div>
+        </div>
+      </div>
+      <div class="my-role-box">
+        <div class="my-role-title">MY ROLE WITH NOW ASSIST</div>
+        <div class="my-role-items">
+          <div class="my-role-item">Configure what AI focuses on for KFC's QSR context</div>
+          <div class="my-role-item">Validate AI outputs against ITIL 4 best practices</div>
+          <div class="my-role-item">Govern recommendations before they reach L1 or leadership</div>
+          <div class="my-role-item">Train the team on AI-assisted workflows</div>
+          <div class="my-role-item">Continuously improve the system based on outcomes</div>
+          <div class="my-role-item">Ensure AI augments the analyst — never replaces governance</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-bottom:16px">Migration Vision</div>
+    <div class="migration-simple">
+      <div class="migration-phase">
+        <div class="migration-phase-label">PHASE 1 — NOW</div>
+        <div class="migration-phase-title">Zendesk Foundation Built</div>
+        <div class="migration-phase-body">Process discipline established inside the current platform. Proactive loop running manually. Governance in place from day one. Every new location joins a structure that already works.</div>
+        <div class="migration-phase-timing">No new budget · Immediate impact</div>
+      </div>
+      <div class="migration-phase">
+        <div class="migration-phase-label">PHASE 2 — MONTHS 3–6</div>
+        <div class="migration-phase-title">Migration Planning</div>
+        <div class="migration-phase-body">Current Zendesk workflows documented and mapped to ServiceNow equivalents. CMDB scope designed for franchise environment. Flow Designer automation logic planned before a single line is written.</div>
+        <div class="migration-phase-timing">Architecture design · No disruption to operations</div>
+      </div>
+      <div class="migration-phase">
+        <div class="migration-phase-label">PHASE 3 — POST-MIGRATION</div>
+        <div class="migration-phase-title">ServiceNow Live</div>
+        <div class="migration-phase-body">Manual processes become automated. Daily pattern scans replace weekly reviews. Now Assist configured and governed. Executive dashboards live. The foundation built in Zendesk scales automatically across every franchise location.</div>
+        <div class="migration-phase-timing">Full capability · AI-augmented ITSM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 90 DAY ROADMAP -->
+<section class="roadmap-section" id="roadmap">
+  <div class="container">
+    <div class="section-label">The Plan</div>
+    <div class="section-title">90 Days at KFC</div>
+    <p class="section-sub">Concrete outcomes mapped to the four pillars of this role. Not vague enthusiasm — a committed plan with measurable results at each stage.</p>
+    <div class="divider"></div>
+
+    <div class="roadmap-grid">
+      <div class="roadmap-col">
+        <div class="roadmap-period">DAYS 1–30</div>
+        <div class="roadmap-outcome">The ITSM foundation is built where none existed before</div>
+        <div class="roadmap-divider"></div>
+        <ul class="roadmap-items">
+          <li>Ticket taxonomy designed and live — every incident tagged by location, system, and peak window</li>
+          <li>CAB process established — off-peak deployment windows enforced from week one</li>
+          <li>First weekly IT Intelligence Report delivered to leadership</li>
+          <li>Top five Known Error records built and distributed to L1 support</li>
+          <li>First pattern identified and Problem record created</li>
+          <li>Lessons learned process documented and running</li>
+        </ul>
+        <div class="roadmap-see">Leadership sees: Structured IT reporting in their inbox every Monday</div>
+      </div>
+      <div class="roadmap-col">
+        <div class="roadmap-period">DAYS 31–60</div>
+        <div class="roadmap-outcome">The foundation is tested under real load and proving its value</div>
+        <div class="roadmap-divider"></div>
+        <ul class="roadmap-items">
+          <li>L1 resolving known errors independently — L2 escalations declining measurably</li>
+          <li>Repeat ticket volume decreasing week over week — patterns being caught and closed</li>
+          <li>Zero changes during peak hours — governance embedded in team culture</li>
+          <li>ServiceNow migration scoping begun — workflows documented for transition</li>
+          <li>CMDB structure designed for KFC franchise environment</li>
+          <li>Executive summary refined based on leadership feedback</li>
+        </ul>
+        <div class="roadmap-see">Leadership sees: Ticket trends improving, L2 team freed for strategic work</div>
+      </div>
+      <div class="roadmap-col">
+        <div class="roadmap-period">DAYS 61–90</div>
+        <div class="roadmap-outcome">A proactive ITSM function exists — built to scale with the business</div>
+        <div class="roadmap-divider"></div>
+        <ul class="roadmap-items">
+          <li>Patterns detected before incidents recur — proactive standard practice established</li>
+          <li>Franchise escalations to head office measurably reduced</li>
+          <li>ServiceNow migration plan presented to leadership with full business case</li>
+          <li>Flow Designer automation designed and ready to implement post-migration</li>
+          <li>Now Assist configuration planned with governance framework documented</li>
+          <li>Proactive metrics showing clear positive trend — data tells the story</li>
+        </ul>
+        <div class="roadmap-see">Leadership sees: IT protecting the business — not reacting to it</div>
+      </div>
+    </div>
+
+    <div class="roadmap-close">
+      <div class="roadmap-close-quote">"The goal is not to get faster at fixing problems.<br><em>The goal is to have fewer problems to fix."</em></div>
+      <div class="roadmap-close-attr">— The principle behind everything built here</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <p><strong>Palak Patel</strong> · ITSM Analyst Portfolio · KFC Canada Application</p>
+      <p>ITIL 4 Foundation · 38/40 · Top 5% Globally · April 2026</p>
+      <p>Open Work Permit · Toronto, ON · Open to relocation across Canada</p>
+    </div>
+    <div class="footer-right">
+      <a href="mailto:ppalakkumaripatel@gmail.com">ppalakkumaripatel@gmail.com</a>
+      <a href="tel:+14375596115">+1 (437) 559-6115</a>
+      <a href="https://linkedin.com/in/ppalak-patel" target="_blank">linkedin.com/in/ppalak-patel</a>
+      <span>Toronto, ON · Open to relocation</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const flowData=[
+  {
+    title:"Incidents — Structured Data Captured in Zendesk",
+    body:"Every incident logged with consistent taxonomy using Zendesk tags: KFC location, affected system, service impact window, and recurring flag. Without structured data you cannot find patterns. This is the foundation that makes everything else possible — and it starts working from the first ticket logged.",
+    zendesk:"In Zendesk: standardised tags applied to every ticket. In ServiceNow: custom fields built into the incident form automatically."
+  },
+  {
+    title:"Detection — Pattern Found via Excel Analysis",
+    body:"Every Monday — Zendesk data exported to Excel. Pivot table run across location, system, day of week, and peak window. Any pattern with three or more recurring incidents in thirty days triggers the next step. The Friday POS pattern appears immediately — five incidents, same system, same time window, multiple locations.",
+    zendesk:"In Zendesk: manual Monday export and Excel analysis. In ServiceNow: Flow Designer automates this daily at 6am without human trigger."
+  },
+  {
+    title:"Problem — Record Created Before Next Peak Window",
+    body:"A formal Problem record opens the investigation on Tuesday. This is the critical shift — the problem exists before Friday's crash, not after. Root cause analysis begins while there is still time to act. In Zendesk this is a manually created ticket with all related incidents linked. The platform changes. The discipline does not.",
+    zendesk:"In Zendesk: Problem ticket created manually and linked to all related incidents. In ServiceNow: auto-created by Flow Designer automation."
+  },
+  {
+    title:"RCA — Root Cause Identified Not Just the Symptom",
+    body:"Root Cause Analysis identifies why it is happening — not what happened. POS terminals freeze because of a memory leak in software v3.2 under high transaction load during lunch peak. Not because 'the terminal crashed.' The RCA is what makes the permanent fix possible and prevents the same issue surfacing under a different symptom next month.",
+    zendesk:"In Zendesk: RCA documented in the Problem ticket description field. In ServiceNow: dedicated RCA tab with structured fields and history tracking."
+  },
+  {
+    title:"Known Error — L1 Enabled Before the Next Call Arrives",
+    body:"The workaround is documented and distributed to L1 via Zendesk macro immediately. Admin panel → Services → POS Service → Restart → 90 seconds → verified. Three minutes. No escalation. No L2 involvement. From the moment this macro exists, every L1 agent handles the POS freeze call independently. The Known Error Database grows with every new issue resolved.",
+    zendesk:"In Zendesk: macro created and distributed to L1 agents. In ServiceNow: Known Error Database built natively with automatic linking to Problem records."
+  },
+  {
+    title:"Change — Governed Fix Deployed Thursday 11pm",
+    body:"A Change Request with implementation plan, backout plan, and test plan goes through CAB approval. Deployment window: Thursday 11pm. Never during peak hours. Location by location rollout with manager sign-off at each site. If something goes wrong at 12:15am, there is a documented backout plan and everyone knows their role. Governance makes speed possible safely.",
+    zendesk:"In Zendesk: Change Request as a structured ticket with three-plan template. CAB approval via email. In ServiceNow: native CAB workflow with approval chains built in."
+  },
+  {
+    title:"Result — Leadership Receives the Proactive Story",
+    body:"The weekly IT Intelligence Report tells the complete narrative: pattern detected Tuesday, problem investigated Wednesday, change deployed Thursday, Friday peak protected. Leadership does not see a list of individual tickets. They see a team that caught the pattern before it became a crisis. That is the story proactive ITSM enables — and the one this role was created to tell.",
+    zendesk:"In Zendesk: weekly email report built from exported data. In ServiceNow: automated executive dashboard updated in real time."
+  }
+];
+let activeFlow=-1;
+function toggleFlow(i){
+  const panel=document.getElementById('flow-panel');
+  const title=document.getElementById('flow-title');
+  const body=document.getElementById('flow-body');
+  const zendesk=document.getElementById('flow-zendesk');
+  if(activeFlow===i){panel.classList.remove('visible');activeFlow=-1;return;}
+  title.textContent=flowData[i].title;
+  body.textContent=flowData[i].body;
+  zendesk.textContent=flowData[i].zendesk;
+  panel.classList.add('visible');
+  activeFlow=i;
+  setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+}
+</script>
+</body>
+</html>
